@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공공부문 클라우드 전환 정책 타임라인</title>
+    <!-- Chosen Palette: Professional Blue, Green (Plans), Orange (Projects), Neutrals -->
+    <!-- Application Structure Plan: The application uses a chronological, top-down timeline structure, which is the most intuitive way to present historical and future-looking policy data. The core design features dual tracks within each time block: a top track for high-level 'Policies & Plans' and a bottom track for concrete 'Projects & Support'. This visually separates strategic intent from execution, which is a key relationship in the source document. The user flow starts with high-level goals, then moves through time periods, allowing users to hover over any event to get detailed information via tooltips. This structure was chosen to tell a clear story of policy evolution without overwhelming the user, making complex history easily digestible. -->
+    <!-- Visualization & Content Choices: Report Info -> Goal -> Viz/Presentation Method -> Interaction -> Justification -> Library/Method. 1. Timeline of Policies/Projects -> Goal: Show chronological flow and relationships -> Viz: Dual-track timeline -> Interaction: Hover for details -> Justification: Clearly visualizes the cause-and-effect between policy and projects over time. Method: HTML/CSS with Tailwind for layout, custom CSS for pseudo-element connectors. 2. 2019-2022 Performance Data -> Goal: Compare performance metrics over years -> Viz: Grouped Bar Chart -> Interaction: Hover for exact values -> Justification: A chart effectively compares magnitudes across different categories (institutions, systems, budget), which is more visually immediate than a table. Method: Chart.js, rendered in a responsively-sized canvas container. 3. Detailed Descriptions -> Goal: Provide deep context on demand -> Viz: Text blocks inside a tooltip -> Interaction: Triggered on hover -> Justification: Keeps the main interface clean while making all necessary details accessible without navigation. Method: Vanilla JavaScript. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .timeline-event::before, .timeline-event::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+        .timeline-event::after {
+            width: 1rem;
+            height: 1rem;
+            border-radius: 9999px;
+            background-color: white;
+            border: 3px solid #cbd5e1; 
+        }
+        .timeline-event.plan::after { border-color: #16a34a; }
+        .timeline-event.project::after { border-color: #f97316; }
+        .timeline-event::before {
+            width: 2px;
+            background-color: #94a3b8;
+        }
+        .timeline-track-plans .timeline-event::before {
+            top: 100%;
+            height: 2.5rem;
+        }
+        .timeline-track-plans .timeline-event::after {
+            top: calc(100% + 2.5rem);
+            transform: translate(-50%, -50%);
+        }
+        .timeline-track-projects .timeline-event::before {
+            bottom: 100%;
+            height: 2.5rem;
+        }
+        .timeline-track-projects .timeline-event::after {
+            bottom: calc(100% + 2.5rem);
+            transform: translate(-50%, 50%);
+        }
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 40vh;
+            max-height: 400px;
+            width: 95%;
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">공공부문 클라우드 전환 타임라인</h1>
+            <p class="text-lg text-gray-600">클라우드 네이티브 전문기술지원센터의 정책 및 사업 흐름 시각화</p>
+        </header>
+
+        <section class="bg-blue-900 text-white rounded-xl shadow-lg p-8 mb-16">
+            <h2 class="text-2xl font-bold text-center mb-6">핵심 목표 (Goals)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="goal-item">
+                    <span class="block text-4xl font-bold text-amber-300">2026</span>
+                    <p class="mt-2 text-blue-100">제4차 클라우드컴퓨팅 기본계획 'AI시대의 클라우드 전략' 이행</p>
+                </div>
+                <div class="goal-item">
+                    <span class="block text-4xl font-bold text-amber-300">2027</span>
+                    <p class="mt-2 text-blue-100">범정부 클라우드 네이티브 전환 가속화</p>
+                </div>
+                <div class="goal-item">
+                    <span class="block text-4xl font-bold text-amber-300">2030</span>
+                    <p class="mt-2 text-blue-100">공공부문 클라우드 네이티브 전환 100% 달성</p>
+                </div>
+            </div>
+        </section>
+
+        <main class="space-y-20">
+            
+            <!-- 2025 Section -->
+            <section class="relative">
+                <h2 class="text-3xl font-semibold text-center text-gray-800 mb-16">2025: 클라우드 네이티브 전환 실행기</h2>
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-300 z-0"></div>
+                <div class="space-y-24">
+                    <div class="timeline-track-plans flex justify-around items-start relative z-10">
+                        <div class="timeline-event plan w-1/4 bg-white p-4 rounded-lg shadow-md cursor-pointer border-t-4 border-green-600 hover:shadow-xl hover:-translate-y-1 transition-all" data-tooltip-id="plan-4th">
+                            <span class="block text-sm font-semibold text-green-700">2025-2027</span>
+                            <p class="font-medium mt-1">제4차 클라우드 컴퓨팅 기본계획</p>
+                        </div>
+                    </div>
+                    <div class="timeline-track-projects flex justify-around items-start relative z-10">
+                        <div class="timeline-event project w-1/5 bg-white p-4 rounded-lg shadow-md cursor-pointer border-b-4 border-orange-500 hover:shadow-xl hover:translate-y-1 transition-all" data-tooltip-id="project-25-design">
+                            <span class="block text-sm font-semibold text-orange-600">2025.09 완료예정</span>
+                            <p class="font-medium mt-1">'25 클라우드 네이티브 상세설계</p>
+                        </div>
+                        <div class="timeline-event project w-1/5 bg-white p-4 rounded-lg shadow-md cursor-pointer border-b-4 border-orange-500 hover:shadow-xl hover:translate-y-1 transition-all" data-tooltip-id="project-25-transition">
+                            <span class="block text-sm font-semibold text-orange-600">2025.06~08 완료예정</span>
+                            <p class="font-medium mt-1">클라우드 네이티브 전환 사업</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2023-2024 Section -->
+            <section class="relative">
+                <h2 class="text-3xl font-semibold text-center text-gray-800 mb-16">2023-2024: 전환 가속화 및 기반 강화기</h2>
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-300 z-0"></div>
+                <div class="space-y-24">
+                    <div class="timeline-track-plans flex justify-around items-start relative z-10">
+                        <div class="timeline-event plan w-1/6" data-tooltip-id="plan-dpg"><span class="block text-sm font-semibold text-green-700">2023.04</span><p class="font-medium mt-1">DPG 실현계획</p></div>
+                        <div class="timeline-event plan w-1/6" data-tooltip-id="plan-cn-roadmap"><span class="block text-sm font-semibold text-green-700">2023.10</span><p class="font-medium mt-1">CN 전환계획 수립</p></div>
+                        <div class="timeline-event plan w-1/6" data-tooltip-id="plan-cn-principles"><span class="block text-sm font-semibold text-green-700">2024.08</span><p class="font-medium mt-1">CN 전환 기본원칙</p></div>
+                        <div class="timeline-event plan w-1/6" data-tooltip-id="plan-4th-announce"><span class="block text-sm font-semibold text-green-700">2024.10</span><p class="font-medium mt-1">제4차 기본계획 발표</p></div>
+                    </div>
+                     <div class="timeline-track-projects flex justify-around items-start relative z-10">
+                        <div class="timeline-event project w-1/5" data-tooltip-id="project-23-pilot"><span class="block text-sm font-semibold text-orange-600">2023.09~10</span><p class="font-medium mt-1">시범전환 상세설계</p></div>
+                        <div class="timeline-event project w-1/5" data-tooltip-id="project-24-design"><span class="block text-sm font-semibold text-orange-600">2024.04~10</span><p class="font-medium mt-1">CN 전환 상세설계 지원</p></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 2019-2022 Section -->
+            <section class="relative">
+                <h2 class="text-3xl font-semibold text-center text-gray-800 mb-16">2019-2022: 전환 본격화 및 성과 창출기</h2>
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-300 z-0"></div>
+                <div class="space-y-24">
+                     <div class="timeline-track-plans flex justify-around items-start relative z-10">
+                        <div class="timeline-event plan w-1/5" data-tooltip-id="plan-2nd-egov"><span class="block text-sm font-semibold text-green-700">2021.06</span><p class="font-medium mt-1">제2차 전자정부 기본계획</p></div>
+                        <div class="timeline-event plan w-1/5" data-tooltip-id="plan-3rd"><span class="block text-sm font-semibold text-green-700">2021.09</span><p class="font-medium mt-1">제3차 기본계획 발표</p></div>
+                    </div>
+                    <div class="timeline-track-projects w-full relative z-10 mt-8">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h3 class="text-xl font-semibold text-center mb-4">행정·공공기관 클라우드 전환 실적 (2021-2022)</h3>
+                            <p class="text-center text-gray-600 mb-6">제3차 기본계획 발표 이후, 클라우드 전환 사업이 본격화되며 기관 수, 전환 시스템 수, 투입 예산이 크게 증가했습니다. 아래 차트는 2021년과 2022년의 주요 성과를 비교하여 보여줍니다.</p>
+                            <div class="chart-container">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 2015-2018 Section -->
+            <section class="relative">
+                <h2 class="text-3xl font-semibold text-center text-gray-800 mb-16">2015-2018: 정책 기반 마련기</h2>
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-300 z-0"></div>
+                <div class="space-y-24">
+                    <div class="timeline-track-plans flex justify-around items-start relative z-10">
+                        <div class="timeline-event plan w-1/5" data-tooltip-id="plan-1st"><span class="block text-sm font-semibold text-green-700">2015.11</span><p class="font-medium mt-1">제1차 기본계획</p></div>
+                        <div class="timeline-event plan w-1/5" data-tooltip-id="plan-2nd"><span class="block text-sm font-semibold text-green-700">2018.12</span><p class="font-medium mt-1">제2차 기본계획</p></div>
+                    </div>
+                    <div class="timeline-track-projects flex justify-center items-center relative z-10 text-gray-500">
+                        <p>초기 클라우드 도입 및 제도적 기틀 마련에 집중한 시기</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="timeline-tooltip" class="absolute hidden opacity-0 transition-opacity duration-300 bg-gray-800 text-white p-4 rounded-lg shadow-2xl max-w-md z-50 pointer-events-none"></div>
+
+    <div id="tooltip-data" class="hidden">
+        <div id="plan-4th">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">제4차 클라우드컴퓨팅 기본계획 (2025-2027)</h3>
+            <p>AI 시대의 도래에 맞춰 클라우드 정책의 패러다임을 전환하는 계획입니다.</p>
+            <h4 class="font-semibold mt-3 mb-1">새로운 정책방향: AI向 + 글로벌向 전환</h4>
+            <p><strong class="text-blue-300">지금까지는:</strong> 인프라(Infra) 전환 중심, 공공 분야 도입 주안</p>
+            <p><strong class="text-blue-300">앞으로는:</strong> AI 시대 경쟁력 제고, 全산업 대형과제 추진, 혁신성 제고를 위한 제도 개편, 유망 SaaS 집중 지원</p>
+        </div>
+        <div id="project-25-design">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">'25 클라우드 네이티브 상세설계 지원</h3>
+            <p>클라우드 네이티브 전환을 희망하는 기관을 대상으로 상세설계(컨설팅)를 지원하는 사업입니다.</p>
+            <h4 class="font-semibold mt-3 mb-1">주요 대상 기관</h4>
+            <ul class="list-disc list-inside text-sm"><li>경찰청, 경기도, KOTRA, 소방청 등</li></ul>
+        </div>
+        <div id="project-25-transition">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">클라우드 네이티브 전환 사업</h3>
+            <p>상세설계가 완료된 시스템을 대상으로 실제 클라우드 네이티브 환경으로 전환 및 구축을 지원합니다.</p>
+            <h4 class="font-semibold mt-3 mb-1">주요 전환 사업 (10개 기관/13개 시스템)</h4>
+            <ul class="list-disc list-inside text-sm">
+                <li>경기도 (공공기관 G-포털), 행안부 (긴급신고공동관리센터), 국민건강보험공단 (대표홈페이지), 근로복지공단 (토털서비스) 등</li>
+            </ul>
+        </div>
+        <div id="plan-dpg">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">디지털플랫폼정부(DPG) 실현계획 공개</h3>
+            <p>디지털플랫폼정부 위원회에서 발표한 계획으로, '클라우드 네이티브'를 핵심 과제로 최초 선정하며 정책의 방향성을 제시했습니다.</p>
+        </div>
+        <div id="plan-cn-roadmap">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">클라우드 네이티브 중심 공공부문 정보자원 전환계획 수립</h3>
+            <p>클라우드 네이티브 전환을 위한 구체적인 로드맵과 초기 목표를 설정한 계획입니다.</p>
+            <h4 class="font-semibold mt-3 mb-1">주요 목표</h4>
+            <ul class="list-disc list-inside text-sm"><li>2026년까지 기존 정보시스템의 50% 클라우드 전환</li></ul>
+        </div>
+        <div id="plan-cn-principles">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">클라우드 전환 기본원칙 및 기준 수립</h3>
+            <p>기존의 전환 목표를 대폭 상향하고, SaaS 적용률 목표를 신설하여 클라우드 네이티브 전환을 가속화하는 기준입니다.</p>
+            <h4 class="font-semibold mt-3 mb-1">주요 목표</h4>
+            <ul class="list-disc list-inside text-sm"><li>2030년까지 기존 정보시스템의 90%를 클라우드 네이티브로 전환</li><li>SaaS 적용률 70% 달성</li></ul>
+        </div>
+        <div id="plan-4th-announce">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">제4차 클라우드컴퓨팅 기본계획 발표</h3>
+            <p>'AI시대의 클라우드 전략'이라는 부제 하에, 국가 클라우드 경쟁력 강화를 위한 종합적인 전략을 제시했습니다.</p>
+        </div>
+        <div id="project-23-pilot">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">클라우드 네이티브 기반 시스템 시범전환 상세설계</h3>
+            <p>본격적인 전환에 앞서 주요 대국민 서비스를 대상으로 시범적인 상세설계를 수행하여 기술적 가능성과 효과를 검증했습니다.</p>
+            <h4 class="font-semibold mt-3 mb-1">대상 시스템</h4>
+            <ul class="list-disc list-inside text-sm"><li>정부24, 온나라 시스템 등</li></ul>
+        </div>
+        <div id="project-24-design">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">2024년 클라우드 네이티브 전환 상세설계 지원</h3>
+            <p>다수의 행정·공공기관을 대상으로 클라우드 네이티브 전환 상세설계를 지원하여 2025년 본 전환 사업의 기반을 마련했습니다.</p>
+        </div>
+        <div id="plan-2nd-egov">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">제2차 전자정부 기본계획</h3>
+            <p>공공부문 정보시스템의 전면적인 클라우드 전환 목표를 설정했습니다.</p>
+            <h4 class="font-semibold mt-3 mb-1">주요 목표</h4>
+            <ul class="list-disc list-inside text-sm"><li>2025년까지 모든 행정·공공기관 정보시스템의 100% 클라우드 전환</li></ul>
+        </div>
+        <div id="plan-3rd">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">제3차 클라우드컴퓨팅 기본계획 발표</h3>
+            <p>공공부문이 민간 클라우드를 우선적으로 이용하도록 하는 원칙을 제도화했습니다.</p>
+        </div>
+        <div id="plan-1st">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">제1차 클라우드컴퓨팅 발전 기본계획</h3>
+            <p>국내 클라우드 산업의 초기 육성과 공공부문의 클라우드 도입을 촉진하기 위한 법적, 제도적 기틀을 최초로 마련한 계획입니다.</p>
+        </div>
+        <div id="plan-2nd">
+            <h3 class="text-lg font-bold text-amber-300 mb-2">제2차 클라우드컴퓨팅 발전 기본계획</h3>
+            <p>클라우드 이용 범위를 전 산업으로 확대하고, 공공부문의 클라우드 이용 제도를 확장하여 시장 성장을 지원했습니다.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tooltip Logic
+            const tooltip = document.getElementById('timeline-tooltip');
+            const timelineEvents = document.querySelectorAll('.timeline-event');
+            let hideTooltipTimeout;
+
+            timelineEvents.forEach(event => {
+                if (!event.classList.contains('w-1/6') && !event.classList.contains('w-1/5') && !event.classList.contains('w-1/4')) {
+                    event.classList.add('bg-white', 'p-4', 'rounded-lg', 'shadow-md', 'cursor-pointer', 'hover:shadow-xl', 'transition-all');
+                    if(event.classList.contains('plan')) {
+                       event.classList.add('border-t-4', 'border-green-600', 'hover:-translate-y-1');
+                    }
+                    if(event.classList.contains('project')) {
+                        event.classList.add('border-b-4', 'border-orange-500', 'hover:translate-y-1');
+                    }
+                }
+
+                event.addEventListener('mouseover', function(e) {
+                    clearTimeout(hideTooltipTimeout);
+                    const tooltipId = this.getAttribute('data-tooltip-id');
+                    const contentSource = document.getElementById(tooltipId);
+                    
+                    if (contentSource) {
+                        tooltip.innerHTML = contentSource.innerHTML;
+                        tooltip.style.display = 'block';
+                        setTimeout(() => { tooltip.style.opacity = '1'; }, 10);
+                    }
+                });
+
+                event.addEventListener('mouseout', function() {
+                    tooltip.style.opacity = '0';
+                    hideTooltipTimeout = setTimeout(() => { tooltip.style.display = 'none'; }, 300);
+                });
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                const offsetX = 15;
+                const offsetY = 15;
+                let x = e.pageX + offsetX;
+                let y = e.pageY + offsetY;
+
+                if (x + tooltip.offsetWidth + 20 > window.innerWidth) {
+                    x = e.pageX - tooltip.offsetWidth - offsetX;
+                }
+                if (y + tooltip.offsetHeight + 20 > window.innerHeight + window.scrollY) {
+                    y = e.pageY - tooltip.offsetHeight - offsetY;
+                }
+
+                tooltip.style.left = x + 'px';
+                tooltip.style.top = y + 'px';
+            });
+
+            // Chart.js Logic
+            const ctx = document.getElementById('performanceChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['2021년', '2022년'],
+                        datasets: [
+                            {
+                                label: '기관 수 (개)',
+                                data: [45, 223],
+                                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1,
+                                yAxisID: 'y'
+                            },
+                            {
+                                label: '정보시스템 (개)',
+                                data: [302, 1590],
+                                backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                                borderColor: 'rgba(75, 192, 192, 1)',
+                                borderWidth: 1,
+                                yAxisID: 'y'
+                            },
+                             {
+                                label: '예산 (백만원)',
+                                data: [50243, 178628],
+                                backgroundColor: 'rgba(255, 159, 64, 0.6)',
+                                borderColor: 'rgba(255, 159, 64, 1)',
+                                borderWidth: 1,
+                                yAxisID: 'y1'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                type: 'linear',
+                                position: 'left',
+                                title: {
+                                    display: true,
+                                    text: '개수'
+                                }
+                            },
+                            y1: {
+                                beginAtZero: true,
+                                type: 'linear',
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: '예산 (백만원)'
+                                },
+                                grid: {
+                                    drawOnChartArea: false, 
+                                }
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            label += new Intl.NumberFormat('ko-KR').format(context.parsed.y);
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
